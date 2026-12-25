@@ -1,12 +1,12 @@
 -- Write your PostgreSQL query statement below
 WITH T AS(
-    SELECT departmentId, MAX(salary) AS sal FROM Employee 
-    GROUP BY departmentId
+    SELECT  id , name, departmentId  , salary,  MAX(salary) OVER(PARTITION BY departmentId) AS max_salary FROM Employee
 )
-SELECT d.name AS Department, e.name AS Employee, e.salary AS Salary
-FROM Employee e 
+SELECT d.name AS Department, t.name AS Employee, t.salary 
+FROM T AS t
 JOIN 
-Department d 
-ON 
-d.id = e.departmentId 
-WHERE (e.departmentId, e.salary) IN (SELECT departmentId, sal FROM T);
+Department d
+ON t.departmentId = d.id 
+WHERE 
+t.salary = t.max_salary;
+
