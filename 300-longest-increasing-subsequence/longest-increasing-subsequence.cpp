@@ -1,17 +1,28 @@
 class Solution {
 public:
+int binary(vector<int>&arr,int num){
+    int s = 0, e = arr.size();
+    while(s<=e){
+        int mid = s+(e-s)/2;
+        if(arr[mid]==num) return mid;
+        else if(arr[mid]<num){
+            s = mid+1;
+        }
+        else e = mid-1;
+    }
+    return s;
+}
     int lengthOfLIS(vector<int>& nums) {
-        int n= nums.size();
-        vector<int>dp(n,1);
-        int ans = 1;
-        for(int i=1;i<n;i++){
-            for(int j=i;j>=0;j--){
-                if(nums[i]>nums[j]){
-                    dp[i] = max(dp[i],1+dp[j]);
-                    ans = max(ans,dp[i]);
-                }
+        int n = nums.size();
+        vector<int>arr;
+        for(int i=0;i<n;i++){
+            if(arr.empty() || arr.back()<nums[i])
+            arr.push_back(nums[i]);
+            else {
+                int idx = binary(arr,nums[i]);
+                arr[idx] = nums[i];
             }
         }
-       return ans;
+        return arr.size();
     }
 };
