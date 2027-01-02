@@ -11,18 +11,16 @@
  */
 class Solution {
 public:
-
 int ans = INT_MIN;
-int cal(TreeNode*root) {
-    if(root==NULL) return 0;
-    int l = cal(root->left);
-    int r = cal(root->right);
-    int sum = root->val+l+r;
-    ans = max({ans,sum,root->val+l,root->val+r,root->val});
-    return max({root->val,root->val+l,root->val+r});
+int fxn(TreeNode*root){
+      if(!root) return 0;
+      int l = fxn(root->left);
+      int r = fxn(root->right);
+      ans = max({ans, l+root->val, r+root->val, l+r+root->val, root->val});
+      return max({l+root->val,r+root->val,root->val});
 }
     int maxPathSum(TreeNode* root) {
-        cal(root);
-        return ans;
+       fxn(root);
+       return ans;
     }
 };
